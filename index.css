@@ -131,3 +131,101 @@ button:hover{
 a{
     color: red;
 }
+
+/* 7. Pop-up com Vídeo (mp4) */
+.popup{ /* Caixa preta de Fundo */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: rgba(0, 0, 0, 0.75);
+
+    z-index: 10;
+}
+
+.popup-caixa{ /* Caixa branca com o Vídeo */
+    position: relative;
+    width: 90%;
+    max-width: 640px;
+    padding: 24px;
+    text-align: center;
+    border-radius: 8px;
+
+    background-color: #fff;
+}
+
+.popup-caixa h2{
+    margin-bottom: 8px;
+    font-size: 22px;
+}
+
+.popup-caixa p{
+    margin-bottom: 16px;
+}
+
+.popup-caixa iframe{
+    width: 100%;
+    /* aspect-ratio: 16 / 9; configura o formato da tela, como adaptar o video para que ele seja um video vertical como do instagram ou tiktok */
+    border: 0;
+    height: 330px;
+}
+
+.popup-fechar{
+    position: absolute;
+    top: 6px;
+    right: 14px;
+    font-size: 30px;
+
+    cursor: pointer;
+}
+
+/* Configurações do fechamento do Pop-up */
+.popup-controle:checked ~ .popup{
+    display: none;
+}
+
+#popup-fechado{
+    display: none;
+}
+
+/* 8. Responsividade */
+/* Tablet */
+@media (max-width: 760px) {
+    /* Deleta as imagens do BG */
+    .fundo{
+        display: none;
+    }
+
+    /* Configurações da Caixa de Login */
+    .login{
+        width: 100%;
+        min-height: 100vh;
+        padding: 24px 16px;
+        background-color: #fff;
+    }
+}
+
+/* Celulares */
+@media (max-width: 360px) {
+    .login{
+        padding: 24px 32px;
+    }
+
+    .login h2{
+        width: 100%;
+        font-size: 14.3px;
+        margin-bottom: 24px;
+    }
+
+    input[type = "text"],
+    input[type = "password"] {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+}
